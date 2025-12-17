@@ -1,72 +1,41 @@
 package entities;
 
-public class Persona {
-    // 8 atributos privados
-    private String nombre;
-    private String apellidos;
-    private String dni;
-    private String email;
-    private String telefono;
-    private int edad;
-    private double altura;
-    private boolean casado;
+import entities.Persona;
 
-    // Constructor por defecto
-    public Persona() {
-        this.nombre = "Desconocido";
-        this.apellidos = "Sin apellidos";
-        this.dni = "00000000A";
-        this.email = "sin@email.com";
-        this.telefono = "000000000";
-        this.edad = 0;
-        this.altura = 0.0;
-        this.casado = false;
-    }
+/**
+ * Clase principal de la aplicación.
+ * Contiene el método main que prueba el funcionamiento
+ * de la clase Persona.
+ *
+ * @author Ulises
+ * @version 1.0
+ */
+public class Main {
 
-    // Constructor completo
-    public Persona(String nombre, String apellidos, String dni, String email,
-                   String telefono, int edad, double altura, boolean casado) {
-        this.nombre = nombre;
-        this.apellidos = apellidos;
-        this.dni = dni;
-        this.email = email;
-        this.telefono = telefono;
-        this.edad = edad;
-        this.altura = altura;
-        this.casado = casado;
-    }
+    /**
+     * Método principal de la aplicación.
+     *
+     * @param args argumentos de la línea de comandos
+     */
+    public static void main(String[] args) {
 
-    // Getters y setters públicos
-    public String getNombre() { return nombre; }
-    public void setNombre(String nombre) { this.nombre = nombre; }
+        Persona p1 = new Persona();
+        System.out.println("1. Por defecto: " + p1.getNombre() + " " + p1.getApellidos());
+        p1.setNombre("Sofía");
+        p1.setApellidos("Rodríguez");
+        p1.setEdad(16);
+        System.out.println("Después de setters: " + p1.getNombre() + " " + p1.getApellidos() + ", edad: " + p1.getEdad());
 
-    public String getApellidos() { return apellidos; }
-    public void setApellidos(String apellidos) { this.apellidos = apellidos; }
+        Persona p2 = new Persona("Diego", "Fernández", "12345678Z", "diego@email.com",
+                "666777888", 25, 1.80, true);
 
-    public String getDni() { return dni; }
-    public void setDni(String dni) { this.dni = dni; }
+        System.out.println("\n2. Constructor completo:");
+        System.out.println("Nombre: " + p2.getNombre() + " " + p2.getApellidos());
+        System.out.println("Email: " + p2.getEmail());
 
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
-
-    public String getTelefono() { return telefono; }
-    public void setTelefono(String telefono) { this.telefono = telefono; }
-
-    public int getEdad() { return edad; }
-    public void setEdad(int edad) { this.edad = edad; }
-
-    public double getAltura() { return altura; }
-    public void setAltura(double altura) { this.altura = altura; }
-
-    public boolean isCasado() { return casado; }
-    public void setCasado(boolean casado) { this.casado = casado; }
-
-    // 2 métodos estáticos públicos
-    public static boolean esMayorDeEdad(int edad) {
-        return edad >= 18;
-    }
-
-    public static String saludoFormal(String nombre, String apellidos) {
-        return "Estimado/a " + nombre + " " + apellidos + ",";
+        System.out.println("\nMétodos estáticos:");
+        System.out.println("¿Sofía es mayor de edad? " + Persona.esMayorDeEdad(p1.getEdad()));
+        System.out.println("¿Diego es mayor de edad? " + Persona.esMayorDeEdad(p2.getEdad()));
+        System.out.println(Persona.saludoFormal(p2.getNombre(), p2.getApellidos()));
     }
 }
