@@ -1,7 +1,7 @@
 package entities;
 
 public class Persona {
-    // 8 atributos privados (encapsulación)
+    // 8 atributos privados
     private String nombre;
     private String apellidos;
     private String dni;
@@ -11,7 +11,7 @@ public class Persona {
     private double altura;
     private boolean casado;
 
-    // Constructor por defecto (público)
+    // Constructor por defecto
     public Persona() {
         this.nombre = "Desconocido";
         this.apellidos = "Sin apellidos";
@@ -23,7 +23,7 @@ public class Persona {
         this.casado = false;
     }
 
-    // Constructor completo (público)
+    // Constructor completo
     public Persona(String nombre, String apellidos, String dni, String email,
                    String telefono, int edad, double altura, boolean casado) {
         this.nombre = nombre;
@@ -36,7 +36,7 @@ public class Persona {
         this.casado = casado;
     }
 
-    // Todos los getters y setters públicos
+    // Getters y setters públicos
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
 
@@ -61,7 +61,7 @@ public class Persona {
     public boolean isCasado() { return casado; }
     public void setCasado(boolean casado) { this.casado = casado; }
 
-    // Al menos 2 métodos estáticos públicos con sentido
+    // 2 métodos estáticos públicos
     public static boolean esMayorDeEdad(int edad) {
         return edad >= 18;
     }
