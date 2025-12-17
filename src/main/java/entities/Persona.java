@@ -1,7 +1,7 @@
 package entities;
 
 public class Persona {
-    // 8 atributos privados
+
     private String nombre;
     private String apellidos;
     private String dni;
@@ -11,7 +11,6 @@ public class Persona {
     private double altura;
     private boolean casado;
 
-    // Constructor por defecto
     public Persona() {
         this.nombre = "Desconocido";
         this.apellidos = "Sin apellidos";
@@ -23,7 +22,6 @@ public class Persona {
         this.casado = false;
     }
 
-    // Constructor completo
     public Persona(String nombre, String apellidos, String dni, String email,
                    String telefono, int edad, double altura, boolean casado) {
         this.nombre = nombre;
@@ -36,34 +34,84 @@ public class Persona {
         this.casado = casado;
     }
 
-    // Getters y setters públicos
-    public String getNombre() { return nombre; }
-    public void setNombre(String nombre) { this.nombre = nombre; }
+    public String getNombre() {
+        return nombre;
+    }
 
-    public String getApellidos() { return apellidos; }
-    public void setApellidos(String apellidos) { this.apellidos = apellidos; }
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
 
-    public String getDni() { return dni; }
-    public void setDni(String dni) { this.dni = dni; }
+    public String getApellidos() {
+        return apellidos;
+    }
 
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
+    public void setApellidos(String apellidos) {
+        this.apellidos = apellidos;
+    }
 
-    public String getTelefono() { return telefono; }
-    public void setTelefono(String telefono) { this.telefono = telefono; }
+    public String getDni() {
+        return dni;
+    }
 
-    public int getEdad() { return edad; }
-    public void setEdad(int edad) { this.edad = edad; }
+    public void setDni(String dni) {
+        this.dni = dni;
+    }
 
-    public double getAltura() { return altura; }
-    public void setAltura(double altura) { this.altura = altura; }
+    public String getEmail() {
+        return email;
+    }
 
-    public boolean isCasado() { return casado; }
-    public void setCasado(boolean casado) { this.casado = casado; }
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
-    // 2 métodos estáticos públicos
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public void setTelefono(String telefono) {
+        this.telefono = telefono;
+    }
+
+    public int getEdad() {
+        return edad;
+    }
+
+    public void setEdad(int edad) {
+        this.edad = edad;
+    }
+
+    public double getAltura() {
+        return altura;
+    }
+
+    public void setAltura(double altura) {
+        this.altura = altura;
+    }
+
+    public boolean isCasado() {
+        return casado;
+    }
+
+    public void setCasado(boolean casado) {
+        this.casado = casado;
+    }
+
     public static boolean esMayorDeEdad(int edad) {
         return edad >= 18;
+    }
+
+    public static boolean esDniValido(String dni) {
+        if (dni == null || dni.length() != 9) {
+            return false;
+        }
+        for (int i = 0; i < 8; i++) {
+            if (!Character.isDigit(dni.charAt(i))) {
+                return false;
+            }
+        }
+        return Character.isLetter(dni.charAt(8));
     }
 
     public static String saludoFormal(String nombre, String apellidos) {
